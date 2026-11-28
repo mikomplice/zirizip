@@ -6,37 +6,47 @@
 <meta name="robots" content="noindex">
 <title>Zirizip – täglich schlauer</title>
 <style>
-:root{--bg:#f6f3ec;--card:#fff;--ink:#1f2430;--soft:#667085;--line:#e4ded2;--acc:#8a2f3c;--accink:#fff;--ok:#1d7a4a;--okbg:#e3f4ea;--no:#b42318;--nobg:#fdeae8}
-@media (prefers-color-scheme:dark){:root{--bg:#15171c;--card:#1f232b;--ink:#eceef2;--soft:#9aa3b2;--line:#333945;--acc:#e08a96;--accink:#1a1012;--ok:#6fd3a0;--okbg:#17352a;--no:#ff9a90;--nobg:#3d1f1d}}
+:root{--bg:#080807;--card:#12110f;--ink:#f1ede4;--soft:#a39d90;--line:#2c281f;--gold:#d3ad5c;--gold2:#f1d796;--ok:#5fd39a;--okbg:#10261b;--no:#ee7b70;--nobg:#2a1412;--serif:"Playfair Display",Didot,"Bodoni MT",Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1{font:700 1.6rem Georgia,serif;margin:8px 0;color:var(--acc)}
-h2{font:700 1.3rem Georgia,serif;margin:0 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
-.soft{color:var(--soft);font-size:.9rem}
-button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;min-height:48px}
-button.main{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600;width:100%;margin-top:12px}
-button.opt{display:block;width:100%;text-align:left;margin-top:8px}
-button:disabled{cursor:default}
-button.opt:disabled{opacity:1}
-button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
-button.wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
-.step{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;margin-top:10px;padding:16px}
-.step.done{border-color:var(--ok)}
-.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+body{margin:0;background:radial-gradient(900px 420px at 90% -5%,#241c0c 0,transparent 70%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#080807f2;z-index:2}
+.top{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.28em;font-size:.85rem;padding:16px 0}.brand b{font:italic 1.5rem var(--serif);color:var(--gold);margin-right:8px;letter-spacing:0}
+nav{display:flex;overflow-x:auto;gap:4px;max-width:100%}
+nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--soft);padding:14px 10px;font-size:.92rem;white-space:nowrap}
+nav button[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
+.chips{margin-left:auto;display:flex;gap:8px;font-size:.82rem;padding:8px 0}.chips span{border:1px solid var(--line);border-radius:20px;padding:3px 12px;color:var(--gold2)}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 56px}
+.narrow{max-width:640px;margin:0 auto}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.17em;font-size:.72rem}
+h1{font:500 2.1rem/1.2 var(--serif);margin:6px 0 10px}h1 em{color:var(--gold)}
+h2{font:500 1.35rem/1.3 var(--serif);margin:4px 0 10px}h3{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:28px 0 8px}
+.card{background:linear-gradient(180deg,#17140f,var(--card));border:1px solid var(--line);border-radius:10px;padding:18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.grid>*{margin:0}
+.stats{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.num{font:500 2rem var(--serif);color:var(--gold2)}
+.soft{color:var(--soft);font-size:.88rem}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 14px;min-height:46px}
+button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+button.main{background:linear-gradient(180deg,var(--gold2),#bd9344);border-color:var(--gold);color:#1b1407;font-weight:600;width:100%;margin-top:12px}
+button.opt{display:block;width:100%;text-align:left;margin-top:8px}button:disabled{cursor:default}button.main:disabled{opacity:.45}button.opt:disabled{opacity:1}
+button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}button.wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.tile{display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden}
+.tile .art{display:flex;justify-content:space-between;align-items:flex-end;padding:22px 16px 8px;background:radial-gradient(circle at 70% 0,#4a3b1d,#17140f 75%);border-bottom:1px solid var(--line);font:italic 2rem var(--serif);color:var(--gold)}
+.tile .body{padding:14px 16px 18px;flex:1}.tile.done{border-color:#285c42}.tile:enabled:hover{border-color:var(--gold)}
+.locked{opacity:.45}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#a67d30,var(--gold2))}
 table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-.big{font:700 2rem Georgia,serif;text-align:center;margin:24px 0}
+.big{font:500 2rem var(--serif);text-align:center;margin:24px 0}
 .row{display:flex;gap:10px}.row button{flex:1}
-textarea{width:100%;min-height:90px;font:14px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:340px}.cal span{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;font-size:.78rem;color:var(--soft)}.cal span.on{background:var(--gold);color:#1b1407;font-weight:700}
+svg.rome{width:100%;display:block}
+textarea{width:100%;min-height:90px;font:13px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+@media(max-width:700px){.top{gap:0}.brand{padding:12px 0}nav{order:3;width:100%}h1{font-size:1.7rem}}
 </style>
 </head>
 <body>
-<main>
-<header><h1>Zirizip</h1><button id="home">Heute</button></header>
-<div id="app"><noscript>Bitte JavaScript aktivieren.</noscript></div>
-</main>
+<header><div class="top"><div class="brand"><b>Z</b>ZIRIZIP</div><nav id="nav" aria-label="Menü"></nav><div class="chips" id="chips"></div></div></header>
+<main><div id="app"><noscript>Bitte JavaScript aktivieren.</noscript></div></main>
 <script>
 "use strict";
 // ---------- LATEIN: [Titel, Erklärung, Vokabeln "latein=deutsch|...", Übungen [Frage, richtig, falsch, falsch]] ----------
@@ -69,83 +79,141 @@ Wer war der erste Bundeskanzler der Bundesrepublik?|Konrad Adenauer|Willy Brandt
 Wann begann die Französische Revolution?|1789|1776|1815|1848|Der Sturm auf die Bastille am 14. Juli 1789 ist ihr Symbol.
 Welche Stadt wurde 79 n. Chr. durch den Vesuv verschüttet?|Pompeji|Karthago|Troja|Sparta|Die Asche konservierte die Stadt außergewöhnlich gut.
 Wer begann 1517 mit 95 Thesen die Reformation?|Martin Luther|Johannes Calvin|Jan Hus|Erasmus von Rotterdam|Die Thesen richteten sich vor allem gegen den Ablasshandel.
-Welcher Friede beendete 1648 den Dreißigjährigen Krieg?|Westfälischer Friede|Augsburger Religionsfriede|Wiener Kongress|Versailler Vertrag|Verhandelt wurde in Münster und Osnabrück.`,
+Welcher Friede beendete 1648 den Dreißigjährigen Krieg?|Westfälischer Friede|Augsburger Religionsfriede|Wiener Kongress|Versailler Vertrag|Verhandelt wurde in Münster und Osnabrück.
+In welchem Jahr erreichte Kolumbus erstmals Amerika?|1492|1453|1519|1607|Er landete auf einer Insel der Bahamas.
+Wann begann der Erste Weltkrieg?|1914|1912|1918|1939|Auslöser war das Attentat von Sarajevo.
+Wer wurde 800 in Rom zum Kaiser gekrönt?|Karl der Große|Otto der Große|Friedrich Barbarossa|Chlodwig|Papst Leo III. krönte ihn am Weihnachtstag.
+Welches Volk erbaute Machu Picchu?|die Inka|die Maya|die Azteken|die Olmeken|Die Anlage liegt in den Anden Perus.`,
 "Geografie":`Was ist die Hauptstadt von Australien?|Canberra|Sydney|Melbourne|Perth|Canberra entstand als Kompromiss zwischen Sydney und Melbourne.
 Welcher ist der größte Ozean?|Pazifik|Atlantik|Indischer Ozean|Arktischer Ozean|Der Pazifik ist größer als alle Landflächen zusammen.
 Welcher Fluss fließt durch Wien, Budapest und Belgrad?|Donau|Rhein|Elbe|Theiß|Die Donau berührt zehn Staaten.
 Was ist der höchste Berg Deutschlands?|Zugspitze|Watzmann|Feldberg|Brocken|Sie ist 2962 Meter hoch.
 Auf welchem Kontinent liegt die Atacama-Wüste?|Südamerika|Afrika|Asien|Australien|Sie liegt vor allem in Chile und gilt als eine der trockensten Wüsten.
-Welches Land hat die größte Fläche?|Russland|Kanada|China|USA|Russland erstreckt sich über elf Zeitzonen.`,
+Welches Land hat die größte Fläche?|Russland|Kanada|China|USA|Russland erstreckt sich über elf Zeitzonen.
+Was ist die Hauptstadt von Kanada?|Ottawa|Toronto|Montreal|Vancouver|Ottawa liegt in der Provinz Ontario.
+Welcher ist der tiefste See der Erde?|Baikalsee|Tanganjikasee|Oberer See|Kaspisches Meer|Er ist über 1600 Meter tief.
+Welche Meerenge trennt Europa und Afrika im Westen?|Straße von Gibraltar|Bosporus|Straße von Dover|Straße von Messina|An der engsten Stelle sind es etwa 14 Kilometer.
+Was ist die Hauptstadt von Norwegen?|Oslo|Bergen|Stockholm|Helsinki|Oslo liegt am Ende eines Fjords.`,
 "Politik":`Wie heißt die Verfassung der Bundesrepublik Deutschland?|Grundgesetz|Reichsverfassung|Bürgerliches Gesetzbuch|Staatsvertrag|Es wurde am 23. Mai 1949 verkündet.
 Wer wählt in Deutschland den Bundeskanzler?|der Bundestag|das Volk direkt|der Bundesrat|die Bundesversammlung|Der Bundespräsident schlägt vor, der Bundestag wählt.
 Wer wählt den Bundespräsidenten?|die Bundesversammlung|der Bundestag allein|das Volk direkt|der Bundesrat|Sie besteht aus den Bundestagsabgeordneten und ebenso vielen Ländervertretern.
 Wie viele Bundesländer hat Deutschland?|16|14|15|18|Davon sind Berlin, Hamburg und Bremen Stadtstaaten.
 Wo hat die Europäische Zentralbank ihren Sitz?|Frankfurt am Main|Brüssel|Straßburg|Luxemburg|Die EZB steuert die Geldpolitik im Euroraum.
-Wie viele ständige Mitglieder hat der UN-Sicherheitsrat?|5|7|10|15|China, Frankreich, Russland, Großbritannien und die USA haben ein Vetorecht.`,
+Wie viele ständige Mitglieder hat der UN-Sicherheitsrat?|5|7|10|15|China, Frankreich, Russland, Großbritannien und die USA haben ein Vetorecht.
+Wie lange dauert eine reguläre Wahlperiode des Bundestags?|4 Jahre|3 Jahre|5 Jahre|6 Jahre|So steht es in Artikel 39 des Grundgesetzes.
+Wie lautet Artikel 1 des Grundgesetzes sinngemäß?|Die Menschenwürde ist unantastbar|Alle Macht geht vom Volk aus|Eigentum verpflichtet|Eine Zensur findet nicht statt|Alle staatliche Gewalt muss sie achten und schützen.
+Welches Organ vertritt die Länder auf Bundesebene?|der Bundesrat|der Bundestag|die Bundesversammlung|das Bundeskabinett|Seine Mitglieder kommen aus den Landesregierungen.
+Wo haben die Vereinten Nationen ihr Hauptquartier?|New York|Genf|Wien|Den Haag|Genf, Wien und Nairobi sind weitere UN-Standorte.`,
 "Biologie":`Welches Organell gilt als Kraftwerk der Zelle?|Mitochondrium|Ribosom|Zellkern|Golgi-Apparat|Dort entsteht der Großteil des Energieträgers ATP.
 Welches Gas nehmen Pflanzen bei der Fotosynthese auf?|Kohlenstoffdioxid|Sauerstoff|Stickstoff|Wasserstoff|Mit Licht und Wasser entstehen Zucker und Sauerstoff.
 Welches Tier ist ein Säugetier?|Delfin|Hai|Pinguin|Krokodil|Delfine atmen Luft und säugen ihre Jungen.
 Wie viele Chromosomen hat eine typische menschliche Körperzelle?|46|23|44|48|Es sind 23 Paare.
 Was ist das größte Organ des Menschen?|die Haut|die Leber|die Lunge|das Gehirn|Die Haut schützt und reguliert die Temperatur.
-Welche Blutzellen transportieren Sauerstoff?|rote Blutkörperchen|weiße Blutkörperchen|Blutplättchen|Lymphozyten|Sie enthalten den Farbstoff Hämoglobin.`,
+Welche Blutzellen transportieren Sauerstoff?|rote Blutkörperchen|weiße Blutkörperchen|Blutplättchen|Lymphozyten|Sie enthalten den Farbstoff Hämoglobin.
+Welches Molekül trägt beim Menschen die Erbinformation?|DNA|ATP|Insulin|Glukose|Sie ist als Doppelhelix aufgebaut.
+Wie viele Beine hat eine Spinne?|8|6|10|12|Insekten haben dagegen sechs.
+Welches Organ produziert Insulin?|Bauchspeicheldrüse|Leber|Niere|Milz|Insulin senkt den Blutzucker.
+Wer begründete die Theorie der natürlichen Selektion mit „Über die Entstehung der Arten“?|Charles Darwin|Gregor Mendel|Louis Pasteur|Carl von Linné|Das Buch erschien 1859.`,
 "Physik & Chemie":`Was ist das chemische Zeichen für Gold?|Au|Ag|Go|Gd|Von lateinisch aurum.
 Was ist die SI-Einheit der Kraft?|Newton|Joule|Watt|Pascal|1 N = 1 kg·m/s².
 Welches Gas hat den größten Anteil an der Luft?|Stickstoff|Sauerstoff|Argon|Kohlenstoffdioxid|Rund 78 % sind Stickstoff, etwa 21 % Sauerstoff.
 Wie schnell ist Licht im Vakuum ungefähr?|300 000 km/s|30 000 km/s|3 000 km/s|340 m/s|340 m/s ist ungefähr die Schallgeschwindigkeit in Luft.
 Welchen pH-Wert hat eine neutrale Lösung bei 25 °C?|7|0|1|14|Darunter ist sie sauer, darüber basisch.
-Welches Teilchen ist negativ geladen?|Elektron|Proton|Neutron|Photon|Protonen sind positiv, Neutronen neutral.`,
+Welches Teilchen ist negativ geladen?|Elektron|Proton|Neutron|Photon|Protonen sind positiv, Neutronen neutral.
+Was ist die chemische Formel von Wasser?|H₂O|CO₂|O₂|H₂O₂|H₂O₂ ist Wasserstoffperoxid.
+Was ist die SI-Einheit der elektrischen Stromstärke?|Ampere|Volt|Ohm|Watt|Volt misst die Spannung.
+Was ist das chemische Zeichen für Eisen?|Fe|Ei|Ir|E|Von lateinisch ferrum.
+Bei welcher Temperatur liegt der absolute Nullpunkt?|−273,15 °C|−100 °C|0 °C|−459 °C|Das entspricht 0 Kelvin.`,
 "Weltall":`Welcher Planet ist der Sonne am nächsten?|Merkur|Venus|Mars|Erde|Am heißesten ist dennoch die Venus mit ihrer dichten Atmosphäre.
 Welcher ist der größte Planet im Sonnensystem?|Jupiter|Saturn|Neptun|Uranus|Er hat mehr Masse als alle anderen Planeten zusammen.
 Wer betrat 1969 als erster Mensch den Mond?|Neil Armstrong|Buzz Aldrin|Juri Gagarin|John Glenn|Gagarin war 1961 der erste Mensch im All.
 Wie lange braucht Sonnenlicht etwa bis zur Erde?|gut 8 Minuten|1 Sekunde|1 Stunde|1 Tag|Die Entfernung beträgt rund 150 Millionen Kilometer.
 Wie heißt unsere Galaxie?|Milchstraße|Andromeda|Orion|Magellansche Wolke|Andromeda ist eine große Nachbargalaxie.
-Wodurch entstehen vor allem die Jahreszeiten?|Neigung der Erdachse|Abstand zur Sonne|Mondphasen|Sonnenflecken|Die Neigung ändert Einfallswinkel und Tageslänge.`,
+Wodurch entstehen vor allem die Jahreszeiten?|Neigung der Erdachse|Abstand zur Sonne|Mondphasen|Sonnenflecken|Die Neigung ändert Einfallswinkel und Tageslänge.
+Welcher Planet ist für sein auffälliges Ringsystem bekannt?|Saturn|Mars|Venus|Merkur|Die Ringe bestehen vor allem aus Eis.
+Was ist die Sonne?|ein Stern|ein Planet|ein Komet|ein Mond|In ihrem Inneren verschmilzt Wasserstoff zu Helium.
+Welcher Planet wird der Rote Planet genannt?|Mars|Jupiter|Venus|Uranus|Eisenoxid färbt seine Oberfläche.
+Was misst ein Lichtjahr?|eine Entfernung|eine Zeitdauer|eine Helligkeit|eine Geschwindigkeit|Rund 9,46 Billionen Kilometer.`,
 "Kunst":`Wer malte die „Mona Lisa“?|Leonardo da Vinci|Michelangelo|Raffael|Botticelli|Das Porträt hängt im Louvre in Paris.
 Wer malte die Decke der Sixtinischen Kapelle?|Michelangelo|Leonardo da Vinci|Tizian|Caravaggio|Die Fresken entstanden von 1508 bis 1512.
 Welcher Maler schuf „Die Sternennacht“?|Vincent van Gogh|Claude Monet|Paul Cézanne|Edvard Munch|Er malte das Bild 1889.
 Welche Kunstrichtung ist nach einem Bild von Monet benannt?|Impressionismus|Expressionismus|Kubismus|Surrealismus|Das Bild heißt „Impression, Sonnenaufgang“.
 Welcher Baustil ist für Spitzbögen typisch?|Gotik|Romanik|Barock|Klassizismus|Die Romanik nutzt dagegen Rundbögen.
-Wer gründete mit Georges Braque den Kubismus?|Pablo Picasso|Salvador Dalí|Henri Matisse|Paul Klee|Gegenstände werden in geometrische Formen zerlegt.`,
+Wer gründete mit Georges Braque den Kubismus?|Pablo Picasso|Salvador Dalí|Henri Matisse|Paul Klee|Gegenstände werden in geometrische Formen zerlegt.
+Wer schuf die Marmorstatue „David“ in Florenz?|Michelangelo|Donatello|Bernini|Rodin|Sie wurde 1504 vollendet.
+Wer malte „Der Schrei“?|Edvard Munch|Gustav Klimt|Egon Schiele|Franz Marc|Der Norweger schuf mehrere Fassungen.
+Wer malte „Der Kuss“ mit viel Blattgold?|Gustav Klimt|Claude Monet|Paul Gauguin|Wassily Kandinsky|Das Bild hängt im Belvedere in Wien.
+Wer malte „Das Mädchen mit dem Perlenohrring“?|Jan Vermeer|Rembrandt|Peter Paul Rubens|Frans Hals|Es hängt im Mauritshuis in Den Haag.`,
 "Literatur":`Wer schrieb „Faust“?|Johann Wolfgang von Goethe|Friedrich Schiller|Heinrich Heine|Gotthold Ephraim Lessing|Der erste Teil erschien 1808.
 Von wem stammt „Die Verwandlung“?|Franz Kafka|Thomas Mann|Hermann Hesse|Stefan Zweig|Gregor Samsa erwacht als Ungeziefer.
 Wer schrieb „Romeo und Julia“?|William Shakespeare|Charles Dickens|Molière|Oscar Wilde|Die Tragödie spielt in Verona.
 Wem wird die „Odyssee“ zugeschrieben?|Homer|Vergil|Ovid|Sophokles|Vergil schrieb die lateinische „Aeneis“.
 Wer schrieb den Roman „1984“?|George Orwell|Aldous Huxley|Ray Bradbury|H. G. Wells|Von ihm stammt die Figur „Big Brother“.
-Von wem ist das Drama „Wilhelm Tell“?|Friedrich Schiller|Goethe|Georg Büchner|Bertolt Brecht|Uraufgeführt 1804 in Weimar.`,
+Von wem ist das Drama „Wilhelm Tell“?|Friedrich Schiller|Goethe|Georg Büchner|Bertolt Brecht|Uraufgeführt 1804 in Weimar.
+Wer schrieb „Die Leiden des jungen Werthers“?|Goethe|Schiller|Novalis|Kleist|Der Briefroman erschien 1774.
+Wer schrieb „Buddenbrooks“?|Thomas Mann|Heinrich Mann|Theodor Fontane|Günter Grass|Er erhielt 1929 den Literaturnobelpreis.
+Wer schrieb „Don Quijote“?|Miguel de Cervantes|Lope de Vega|Dante Alighieri|Giovanni Boccaccio|Der erste Teil erschien 1605.
+Wer schrieb die „Göttliche Komödie“?|Dante Alighieri|Petrarca|Vergil|Machiavelli|Vergil führt darin durch die Hölle.`,
 "Musik":`Wer komponierte „Die Zauberflöte“?|Mozart|Beethoven|Haydn|Wagner|Die Oper wurde 1791 uraufgeführt.
 In welcher Sinfonie Beethovens erklingt die „Ode an die Freude“?|in der Neunten|in der Dritten|in der Fünften|in der Sechsten|Der Text stammt von Schiller.
 Wie viele Linien hat das übliche Notensystem?|5|4|6|7|Der Notenschlüssel legt die Tonhöhen fest.
 Wer komponierte „Die vier Jahreszeiten“ (Violinkonzerte)?|Antonio Vivaldi|Johann Sebastian Bach|Georg Friedrich Händel|Joseph Haydn|Haydn schrieb ein Oratorium namens „Die Jahreszeiten“.
 Was bedeutet „forte“?|laut|leise|schnell|langsam|Leise heißt „piano“.
-Wie viele Saiten hat eine Violine üblicherweise?|4|5|6|3|Gestimmt auf g, d, a und e.`,
+Wie viele Saiten hat eine Violine üblicherweise?|4|5|6|3|Gestimmt auf g, d, a und e.
+Wer komponierte die „Brandenburgischen Konzerte“?|Johann Sebastian Bach|Mozart|Brahms|Schumann|Es sind sechs Konzerte.
+Wer komponierte das Ballett „Schwanensee“?|Tschaikowski|Strawinsky|Prokofjew|Chopin|Uraufgeführt 1877 in Moskau.
+Welches Instrument hat schwarze und weiße Tasten?|Klavier|Harfe|Oboe|Cello|Ein modernes Klavier hat meist 88 Tasten.
+Wer komponierte den „Ring des Nibelungen“?|Richard Wagner|Giuseppe Verdi|Richard Strauss|Carl Maria von Weber|Der Zyklus umfasst vier Opern.`,
 "Philosophie & Religion":`Wer war der Lehrer Platons?|Sokrates|Aristoteles|Epikur|Thales|Sokrates hinterließ selbst keine Schriften.
 Von wem stammt „Ich denke, also bin ich“?|Descartes|Kant|Nietzsche|Locke|Lateinisch: cogito, ergo sum.
 Wie heißt Kants berühmtes Moralprinzip?|kategorischer Imperativ|goldener Schnitt|Utilitarismus|Dialektik|Handle nach Regeln, die allgemeines Gesetz sein könnten.
 Wie heißt der Fastenmonat im Islam?|Ramadan|Muharram|Schawwal|Hadsch|Gefastet wird von der Morgendämmerung bis Sonnenuntergang.
 Wie heißt der wöchentliche Ruhetag im Judentum?|Schabbat|Pessach|Chanukka|Jom Kippur|Er dauert von Freitagabend bis Samstagabend.
-Auf wessen Lehre geht der Buddhismus zurück?|Siddhartha Gautama|Konfuzius|Laozi|Mahavira|Er wird als Buddha, „der Erwachte“, bezeichnet.`,
+Auf wessen Lehre geht der Buddhismus zurück?|Siddhartha Gautama|Konfuzius|Laozi|Mahavira|Er wird als Buddha, „der Erwachte“, bezeichnet.
+Wer schrieb „Also sprach Zarathustra“?|Friedrich Nietzsche|Arthur Schopenhauer|Hegel|Kierkegaard|Das Werk entstand in den 1880er-Jahren.
+Wer war ein berühmter Schüler Platons?|Aristoteles|Sokrates|Pythagoras|Heraklit|Aristoteles lehrte später Alexander den Großen.
+Wie heißt die heilige Schrift des Islam?|Koran|Tora|Veden|Tripitaka|Er ist in arabischer Sprache verfasst.
+Welches christliche Fest feiert die Auferstehung?|Ostern|Pfingsten|Weihnachten|Himmelfahrt|Pfingsten folgt 50 Tage später (Ostersonntag mitgezählt).`,
 "Technik":`Wer entwickelte um 1450 in Europa den Buchdruck mit beweglichen Lettern?|Johannes Gutenberg|Leonardo da Vinci|Albrecht Dürer|James Watt|Er wirkte in Mainz.
 Wer baute 1941 mit der Z3 einen frühen programmierbaren Computer?|Konrad Zuse|Alan Turing|Werner von Siemens|John von Neumann|Die Z3 arbeitete mit Relais.
 Wie viele Bit hat ein Byte?|8|4|10|16|Damit lassen sich 256 Werte darstellen.
 Wofür steht HTML?|HyperText Markup Language|High Tech Modern Language|Home Tool Markup Language|Hyperlink Text Mode Language|Auch diese Website ist damit gebaut.
 Wer meldete 1886 den Motorwagen mit Verbrennungsmotor zum Patent an?|Carl Benz|Rudolf Diesel|Henry Ford|Nikolaus Otto|Sein Dreirad gilt als erstes modernes Automobil.
-Wer entdeckte 1895 die Röntgenstrahlen?|Wilhelm Conrad Röntgen|Marie Curie|Max Planck|Heinrich Hertz|Er erhielt 1901 den ersten Physik-Nobelpreis.`,
+Wer entdeckte 1895 die Röntgenstrahlen?|Wilhelm Conrad Röntgen|Marie Curie|Max Planck|Heinrich Hertz|Er erhielt 1901 den ersten Physik-Nobelpreis.
+Wer erhielt 1876 in den USA ein berühmtes Patent auf das Telefon?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Samuel Morse|Auch Philipp Reis hatte früh an Telefonen gearbeitet.
+Wem gelang 1903 ein erster gesteuerter Motorflug?|den Brüdern Wright|Otto Lilienthal|Charles Lindbergh|Graf Zeppelin|Er fand in North Carolina statt.
+Wofür steht die Abkürzung CPU?|Central Processing Unit|Computer Power Unit|Central Program Utility|Control Panel Unit|Es ist der Hauptprozessor.
+Wer schlug 1989 am CERN das World Wide Web vor?|Tim Berners-Lee|Bill Gates|Steve Jobs|Linus Torvalds|Das Web ist ein Dienst im Internet.`,
 "Wirtschaft & Sprache":`Wie nennt man einen anhaltenden Anstieg des Preisniveaus?|Inflation|Deflation|Rezession|Subvention|Die Kaufkraft des Geldes sinkt dabei.
 Was misst das Bruttoinlandsprodukt?|Wert der im Inland erzeugten Waren und Dienstleistungen|Staatsschulden|Summe aller Löhne|Wert aller Exporte|Betrachtet wird ein Zeitraum, meist ein Jahr.
 Was ist eine Aktie?|ein Anteil an einem Unternehmen|ein Kredit an den Staat|eine Versicherung|ein Sparbuch|Aktionäre sind Miteigentümer.
 Was bedeutet das Wort „ambivalent“?|zwiespältig|eindeutig|ehrgeizig|gleichgültig|Lateinisch ambo heißt „beide“.
 Welche dieser Sprachen stammt vom Lateinischen ab?|Rumänisch|Polnisch|Griechisch|Ungarisch|Weitere sind Italienisch, Spanisch, Französisch und Portugiesisch.
-Was ist ein Oxymoron?|Verbindung widersprüchlicher Begriffe|eine Übertreibung|eine Wiederholung|ein Vergleich mit „wie“|Beispiel: „beredtes Schweigen“.`
+Was ist ein Oxymoron?|Verbindung widersprüchlicher Begriffe|eine Übertreibung|eine Wiederholung|ein Vergleich mit „wie“|Beispiel: „beredtes Schweigen“.
+Was ist eine Rezession?|ein Wirtschaftsabschwung|ein Preisanstieg|eine Steuersenkung|ein Börsengang|Die Wirtschaftsleistung geht dabei zurück.
+Was bedeutet „Dividende“?|Gewinnanteil für Aktionäre|Kreditzins|Verkaufssteuer|Firmenschulden|Von lateinisch dividere, teilen.
+Was bedeutet „pragmatisch“?|am Praktischen orientiert|träumerisch|streng religiös|unentschlossen|Von griechisch pragma, Handlung oder Sache.
+Was ist eine Metapher?|ein sprachliches Bild ohne „wie“|ein Reim|ein Gegensatzpaar|eine Frage ohne Antwort|Beispiel: „ein Meer von Menschen“.`
 };
 const Q=[];
 const cats=Object.keys(W).map(c=>W[c].split("\n").map(r=>{const p=r.split("|");return{c,q:p[0],a:p.slice(1,5),e:p[5]}}));
-for(let i=0;i<6;i++)cats.forEach(c=>Q.push(c[i])); // gemischte Reihenfolge
+for(let i=0;i<10;i++)cats.forEach(c=>Q.push(c[i])); // gemischte Reihenfolge
 
 // ---------- Speicher ----------
 const KEY="zirizip-v1",fresh=()=>({lesson:0,cards:{},seen:{},days:[],today:null});
 const valid=x=>x&&Number.isInteger(x.lesson)&&x.lesson>=0&&x.lesson<=L.length&&x.cards&&x.seen&&Array.isArray(x.days);
-let S=fresh();
-try{const x=JSON.parse(localStorage.getItem(KEY));if(valid(x))S=x}catch(e){}
+// ergänzt Spielstände aus Version 1
+function upgrade(x){
+ if(typeof x.xp!=="number"){
+  const seen=Object.entries(x.seen);
+  x.xp=x.lesson*50+seen.filter(e=>e[1].ok).length*10+x.days.length*50;
+  x.cat={};seen.forEach(([i,v])=>{if(!Q[i])return;const c=x.cat[Q[i].c]||(x.cat[Q[i].c]=[0,0]);c[1]++;if(v.ok)c[0]++});
+  x.perfect=0;x.practice={date:"",xp:0};
+ }
+ return x;
+}
+let S=upgrade(fresh());
+try{const x=JSON.parse(localStorage.getItem(KEY));if(valid(x))S=upgrade(x)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
@@ -156,7 +224,6 @@ function plan(){
  if(S.today&&S.today.date===iso(new Date()))return S.today;
  const t=iso(new Date());
  const review=shuffle(Object.keys(S.cards).filter(k=>S.cards[k].due<=t)).sort((a,b)=>S.cards[a].due.localeCompare(S.cards[b].due)).slice(0,12);
- // bis zu 2 fällige Wiederholungen, dann neue Fragen, dann die ältesten
  const ids=Q.map((_,i)=>i);
  const due=ids.filter(i=>S.seen[i]&&!S.seen[i].ok&&S.seen[i].due<=t).slice(0,2);
  const unseen=ids.filter(i=>!S.seen[i]);
@@ -165,92 +232,190 @@ function plan(){
  S.today={date:t,lesson:S.lesson<L.length?S.lesson:null,review,quiz,done:{}};
  save();return S.today;
 }
-// ---------- Anzeige ----------
-const app=document.getElementById("app");
-function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
-function btn(text,fn,cls){const b=el("button",text,cls);b.type="button";b.onclick=fn;return b}
-function view(...n){app.replaceChildren(...n);window.scrollTo(0,0)}
-function card(...n){const c=el("div",null,"card");c.append(...n);return c}
+// ---------- Belohnungen ----------
+const RANKS=[[0,"Tiro","Rekrut"],[300,"Miles","Soldat"],[900,"Centurio","Hauptmann"],[2000,"Tribunus","Tribun"],[4000,"Senator","Mitglied des Senats"],[7000,"Consul","höchstes Amt"]];
+const rankOf=xp=>RANKS.filter(r=>xp>=r[0]).length-1;
+const sum=i=>Object.values(S.cat).reduce((n,c)=>n+c[i],0);
+const BADGES=[
+["Primus gradus","Erste Latein-Lektion",()=>[S.lesson,1]],
+["Discipulus","5 Lektionen",()=>[S.lesson,5]],
+["Magister","Alle 20 Lektionen",()=>[S.lesson,20]],
+["Drei am Stück","Serie von 3 Tagen",()=>[best(),3]],
+["Eine Woche","Serie von 7 Tagen",()=>[best(),7]],
+["Eiserner Wille","Serie von 30 Tagen",()=>[best(),30]],
+["Wortschatz","50 Vokabeln gelernt",()=>[Object.keys(S.cards).length,50]],
+["Thesaurus","100 Vokabeln gelernt",()=>[Object.keys(S.cards).length,100]],
+["Wissensdurst","50 richtige Antworten",()=>[sum(0),50]],
+["Gelehrter","200 richtige Antworten",()=>[sum(0),200]],
+["Fehlerfrei","Ein Tagesquiz ohne Fehler",()=>[S.perfect,1]],
+["Universalgenie","In jedem Gebiet 5 richtig",()=>[Object.keys(W).filter(c=>S.cat[c]&&S.cat[c][0]>=5).length,Object.keys(W).length]]];
+const earned=()=>BADGES.filter(b=>{const [a,n]=b[2]();return a>=n}).map(b=>b[0]);
+function best(){let max=0,run=0,prev=null;[...new Set(S.days)].sort().forEach(d=>{const t=Date.parse(d);run=prev!==null&&t-prev===864e5?run+1:1;prev=t;max=Math.max(max,run)});return max}
 function streak(){let n=0,i=S.days.includes(iso(new Date()))?0:-1;while(S.days.includes(plus(i))){n++;i--}return n}
+// ---------- Anzeige ----------
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function box(cls,...n){const c=el("div",null,cls);c.append(...n);return c}
+function btn(text,fn,cls){const b=el("button",text,cls);b.type="button";b.onclick=fn;return b}
+const card=(...n)=>box("card",...n);
+const PAGES=[["Heute",home],["Übersicht",overview],["Latein",latin],["Wissen",knowledge],["Erfolge",trophies]];
+const tabs=PAGES.map(([n,fn])=>{const b=btn(n,()=>fn());nav.append(b);return b});
+function chrome(page){
+ tabs.forEach((b,i)=>i===page?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ document.getElementById("chips").replaceChildren(el("span",RANKS[rankOf(S.xp)][1]),el("span",S.xp+" XP"),el("span","🔥 "+streak()));
+}
+function view(...n){app.replaceChildren(box("narrow",...n));window.scrollTo(0,0)}
+function page(i,eyebrow,a,b,...n){chrome(i);const h=el("h1",a+" "),em=el("em",b);h.append(em);app.replaceChildren(el("div","Zirizip · "+eyebrow,"eyebrow"),h,...n);window.scrollTo(0,0)}
+function bar(v){const b=el("div",null,"bar"),f=el("i");f.style.width=Math.min(100,100*v)+"%";b.append(f);return b}
+function tile(no,eyebrow,title,sub,fn,cls){const t=btn(null,fn,"tile "+(cls||""));const art=el("span",null,"art");art.append(el("span",""),el("span",no));const body=el("span",null,"body");body.append(el("div",eyebrow,"eyebrow"),el("h2",title),el("div",sub,"soft"));t.append(art,body);return t}
+function rankCard(){
+ const i=rankOf(S.xp),r=RANKS[i],next=RANKS[i+1];
+ return card(el("div","Dein Rang","eyebrow"),el("h2",`${r[1]} · ${r[2]}`),bar(next?(S.xp-r[0])/(next[0]-r[0]):1),el("div",next?`Noch ${next[0]-S.xp} XP bis ${next[1]}`:"Höchster Rang erreicht","soft"));
+}
 function steps(p){
  const s=[];
- if(p.review.length)s.push(["review","Vokabeln wiederholen",p.review.length+" Karten · ca. 4 Min.",review]);
- if(p.lesson!==null)s.push(["lesson","Latein: Lektion "+(p.lesson+1),L[p.lesson][0]+" · ca. 8 Min.",lesson]);
- s.push(["quiz","Wissen querbeet",p.quiz.length+" Fragen · ca. 6 Min.",quiz]);
+ if(p.review.length)s.push(["review","Wiederholen","Vokabeln",p.review.length+" Karten · 3 XP je gewusste",review]);
+ if(p.lesson!==null)s.push(["lesson","Latein · Lektion "+(p.lesson+1),L[p.lesson][0],"ca. 8 Min. · 30 XP + 5 je richtige",lesson]);
+ s.push(["quiz","Allgemeinwissen","Wissen querbeet",p.quiz.length+" Fragen · 10 XP je richtige",quiz]);
  return s;
 }
 function home(){
- const p=plan(),s=steps(p),n=s.filter(x=>p.done[x[0]]!==undefined).length;
+ const p=plan(),s=steps(p),n=s.filter(x=>p.done[x[0]]!==undefined).length,all=n===s.length;
  const date=new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
- const bar=el("div",null,"bar"),fill=el("i");fill.style.width=100*n/s.length+"%";bar.append(fill);
- const head=card(el("div",date,"soft"),el("h2",n===s.length?"Optime! Für heute geschafft.":"Deine Aufgaben für heute"),bar,el("div",`${n} von ${s.length} erledigt · Serie: ${streak()} ${streak()===1?"Tag":"Tage"}`,"soft"));
- const list=s.map(([id,title,sub,fn])=>{const done=p.done[id]!==undefined,left=el("span");left.append(el("strong",title),el("div",done?p.done[id]:sub,"soft"));const b=btn(null,()=>fn(p),"step"+(done?" done":""));b.append(left,el("span",done?"✓":"›"));b.disabled=done;return b});
- const info=el("p",`Latein: ${Math.min(S.lesson,L.length)} von ${L.length} Lektionen · ${Object.keys(S.seen).length} von ${Q.length} Wissensfragen gesehen`,"soft");
- view(head,...list,info,btn("Fortschritt übertragen",transfer));
+ const g=box("grid",...s.map(([id,eb,title,sub,fn],i)=>{const done=p.done[id]!==undefined;const t=tile(done?"✓":"0"+(i+1),eb,title,done?p.done[id]:sub,()=>fn(p),done?"done":"");t.disabled=done;return t}));
+ page(0,date,all?"Für heute":"Deine",all?"geschafft":"Tagesaufgaben",card(el("div",`${n} von ${s.length} erledigt · ${all?"Tagesbonus erhalten":"Alle erledigen = 50 XP Bonus"}`,"soft"),bar(n/s.length)),g,rankCard());
 }
-function finish(id,msg){
- const p=S.today;p.done[id]=msg;
- if(steps(p).every(x=>p.done[x[0]]!==undefined)&&!S.days.includes(p.date))S.days.push(p.date);
- save();view(card(el("h2","Bene! Geschafft."),el("p",msg),btn("Weiter",home,"main")));
+function stat(label,value){return card(el("div",label,"eyebrow"),el("div",String(value),"num"))}
+function overview(){
+ const total=sum(1);
+ const cal=el("div",null,"cal");for(let i=-27;i<=0;i++){const d=plus(i);cal.append(el("span",String(Number(d.slice(8))),S.days.includes(d)?"on":""))}
+ const cats=box("grid",...Object.keys(W).map(c=>{const [r,t]=S.cat[c]||[0,0];return card(el("strong",c),bar(t?r/t:0),el("div",t?`${r} von ${t} richtig · ${Math.round(100*r/t)} %`:"noch nicht geübt","soft"))}));
+ const p=plan();
+ const done=Object.entries(p.done).map(e=>el("p","✓ "+e[1]));
+ page(1,"Dein Fortschritt","Alles im","Blick",box("grid stats",stat("Punkte",S.xp),stat("Serie in Tagen",streak()),stat("Lektionen",S.lesson+" / "+L.length),stat("Vokabeln",Object.keys(S.cards).length),stat("Richtig beantwortet",sum(0)),stat("Trefferquote",total?Math.round(100*sum(0)/total)+" %":"–")),rankCard(),el("h3","Heute erledigt"),card(...(done.length?done:[el("div","Heute noch nichts erledigt.","soft")])),el("h3","Letzte 28 Tage (Gold = alle Aufgaben erledigt)"),card(cal),el("h3","Trefferquote je Gebiet"),cats,el("h3","Anderes Gerät"),btn("Fortschritt übertragen",transfer));
 }
-// Multiple-Choice-Folge: items = {label,q,right,wrong[],explain,after(ok)}
-function ask(items,end,i=0,score=0){
- if(i>=items.length)return end(score);
- const it=items[i],c=card(el("div",`${it.label} · ${i+1}/${items.length}`,"soft"),el("h2",it.q));
+function latin(){
+ const g=box("grid",...L.map((l,i)=>{const done=i<S.lesson,open=done;const t=tile(String(i+1).padStart(2,"0"),done?"Abgeschlossen":i===S.lesson?"Als Nächstes unter „Heute“":"Gesperrt",l[0],done?"Antippen zum Üben":"",()=>practiceLesson(i),done?"done":"locked");t.disabled=!open;return t}));
+ const table=el("table");Object.keys(S.cards).forEach(k=>{const w=allWords.find(x=>x[0]===k);if(!w)return;const r=el("tr");r.append(el("td",w[0]),el("td",w[1]),el("td","★".repeat(S.cards[k].box)||"neu","soft"));table.append(r)});
+ page(2,"Latein","Dein Weg nach","Rom",g,el("h3","Deine Vokabeln"),card(table.rows.length?table:el("div","Nach der ersten Lektion erscheinen hier deine Vokabeln.","soft")));
+}
+function knowledge(){
+ const g=box("grid",...Object.keys(W).map((c,i)=>{const [r,t]=S.cat[c]||[0,0];return tile(String(i+1).padStart(2,"0"),"Freies Üben",c,t?`${r} von ${t} richtig`:"10 Fragen",()=>practiceCat(c))}));
+ page(3,"Wissen","Gezielt","üben",el("p","Freies Üben bringt 2 XP je richtige Antwort, höchstens 50 XP am Tag.","soft"),mistakes(),g);
+}
+function mistakes(){
+ const ids=Object.keys(S.seen).map(Number).filter(i=>Q[i]&&!S.seen[i].ok);
+ const b=btn(ids.length?`Fehler wiederholen (${ids.length} offen)`:"Keine offenen Fehler",()=>{
+  const some=shuffle(ids).slice(0,10);
+  ask(some.map(quizItem),(score,res)=>practice(`Fehlerrunde: ${score} von ${some.length} richtig.`,score,()=>record(some,res),knowledge));
+ },"main");b.disabled=!ids.length;return b;
+}
+// Gebäude: Typ je Lektion
+const CITY=[["Hütte",0],["Brunnen",1],["Haus",0],["Marktstand",0],["Säule",2],["Landhaus",0],["Tor",3],["Schule",4],["Therme",5],["Statue",2],["Tempel",4],["Aquädukt",3],["Bibliothek",4],["Theater",5],["Forum",4],["Triumphbogen",3],["Basilika",4],["Palast",4],["Pantheon",5],["Kolosseum",3]];
+function drawing(t,h){
+ const y=90-h;
+ return [`<path d="M12 90V${y+16}L40 ${y}L68 ${y+16}V90Z"/><path d="M34 90V72h12v18"/>`,
+ `<path d="M18 90V72h44v18ZM26 72V${y+14}M54 72V${y+14}M20 ${y+14}L40 ${y}L60 ${y+14}Z"/>`,
+ `<path d="M24 90h32M30 90V84h20v6M35 84V${y+10}M45 84V${y+10}M30 ${y+10}h20M40 ${y+10}V${y}"/><circle cx="40" cy="${y-3}" r="4"/>`,
+ `<path d="M8 90V${y}H72V90H58V${y+30}a8 10 0 0 0-16 0V90H38V${y+30}a8 10 0 0 0-16 0V90ZM8 ${y+12}H72"/>`,
+ `<path d="M6 90h68M10 84h60M16 84V${y+18}M28 84V${y+18}M40 84V${y+18}M52 84V${y+18}M64 84V${y+18}M10 ${y+18}h60L40 ${y}Z"/>`,
+ `<path d="M8 90V${y+28}h64V90ZM14 ${y+28}a26 28 0 0 1 52 0M22 90V68h10v22M48 90V68h10v22"/>`][t];
+}
+function city(){
+ let m="";CITY.forEach(([name,t],i)=>{const x=(i%5)*100+10,y=Math.floor(i/5)*125,on=i<S.lesson;
+  m+=`<g transform="translate(${x} ${y})" fill="none" stroke="${on?"#e5c57c":"#39342a"}" stroke-width="1.8" stroke-linejoin="round" ${on?"":'stroke-dasharray="3 3"'}>${drawing(t,34+i*2)}<text x="40" y="110" text-anchor="middle" font-size="12" stroke="none" fill="${on?"#f1ede4":"#7d776b"}">${name}</text></g>`});
+ const d=el("div");d.innerHTML=`<svg class="rome" viewBox="0 0 500 500" role="img" aria-label="Deine Stadt: ${S.lesson} von 20 Gebäuden">${m}</svg>`;return d;
+}
+function trophies(){
+ const g=box("grid",...BADGES.map(([n,d,f])=>{const [a,max]=f(),ok=a>=max;return card(el("div",ok?"★ Erreicht":"Noch offen","eyebrow"),el("h2",n),el("div",d,"soft"),bar(a/max),el("div",`${Math.min(a,max)} / ${max}`,"soft"))}));
+ const ranks=card(...RANKS.map(r=>el("p",`${S.xp>=r[0]?"★":"☆"} ${r[1]} (${r[2]}) – ab ${r[0]} XP`,S.xp>=r[0]?"":"soft")));
+ page(4,"Belohnungen","Deine","Erfolge",el("h3",`Deine Stadt · ${S.lesson} von 20 Gebäuden`),card(city(),el("div","Jede neue Latein-Lektion errichtet ein Gebäude.","soft")),el("h3","Abzeichen"),g,el("h3","Ränge"),ranks);
+}
+// Belohnung anzeigen: neue Abzeichen und Rangaufstieg
+function reward(msg,gain,change,next){
+ const before=earned(),rank=rankOf(S.xp),lessons=S.lesson;
+ const bonus=change()||0;S.xp+=gain+bonus;save();chrome(-1);
+ const c=card(el("div","Bene!","eyebrow"),el("h1",`+${gain+bonus} XP`),el("p",msg));
+ if(bonus)c.append(el("p",`Alle Tagesaufgaben erledigt: ${bonus} XP Bonus enthalten.`));
+ if(S.lesson>lessons)c.append(el("p",`🏛 Neu in deiner Stadt: ${CITY[S.lesson-1][0]}`));
+ if(rankOf(S.xp)>rank)c.append(el("p","⚔ Neuer Rang: "+RANKS[rankOf(S.xp)][1]));
+ earned().filter(b=>!before.includes(b)).forEach(b=>c.append(el("p","★ Neues Abzeichen: "+b)));
+ c.append(btn("Weiter",next,"main"));view(c);
+}
+function finish(id,msg,gain,change){
+ const p=S.today;
+ reward(msg,gain,()=>{
+  if(p.done[id]!==undefined)return 0;
+  if(change)change();p.done[id]=msg;
+  if(steps(p).every(x=>p.done[x[0]]!==undefined)&&!S.days.includes(p.date)){S.days.push(p.date);return 50}
+ },home);
+}
+function ask(items,end,i=0,res=[]){
+ if(i>=items.length)return end(res.filter(Boolean).length,res);
+ chrome(-1);
+ const it=items[i],c=card(el("div",`${it.label} · ${i+1}/${items.length}`,"eyebrow"),bar(i/items.length),el("h2",it.q));
  let answered=false;
  const opts=shuffle([it.right,...it.wrong]).map(o=>btn(o,()=>{
   if(answered)return;answered=true;const ok=o===it.right;
   opts.forEach(b=>{b.disabled=true;if(b.textContent===it.right)b.classList.add("right")});
   if(!ok)opts.find(b=>b.textContent===o).classList.add("wrong");
-  if(it.after)it.after(ok);
-  c.append(el("p",(ok?"Richtig! ":"Nicht ganz. Richtig ist: "+it.right+". ")+(it.explain||"")),btn("Weiter",()=>ask(items,end,i+1,score+(ok?1:0)),"main"));
+  c.append(el("p",(ok?"Richtig! ":"Nicht ganz. Richtig ist: "+it.right+". ")+(it.explain||"")),btn("Weiter",()=>ask(items,end,i+1,[...res,ok]),"main"));
  },"opt"));
  c.append(...opts);view(c);
 }
+function lessonItems(n){
+ const vocab=shuffle(words(n)).map(([la,de])=>({label:"Vokabel",q:la,right:de,wrong:shuffle(allWords.filter(w=>w[1]!==de).map(w=>w[1])).slice(0,2)}));
+ return [...vocab,...L[n][3].map(([q,right,...wrong])=>({label:"Übung",q,right,wrong}))];
+}
+function intro(n,go){
+ const [title,text]=L[n],table=el("table");
+ words(n).forEach(([la,de])=>{const r=el("tr"),a=el("td");a.append(el("strong",la));r.append(a,el("td",de));table.append(r)});
+ chrome(-1);view(card(el("div","Lektion "+(n+1),"eyebrow"),el("h2",title),el("p",text),table,el("p","Lies die Vokabeln zweimal laut. Dann geht es zu den Übungen.","soft"),btn("Zu den Übungen",go,"main")));
+}
 function lesson(p){
- const [title,text]=L[p.lesson],table=el("table");
- words(p.lesson).forEach(([la,de])=>{const r=el("tr"),a=el("td");a.append(el("strong",la));r.append(a,el("td",de));table.append(r)});
- view(card(el("div","Lektion "+(p.lesson+1),"soft"),el("h2",title),el("p",text),table,el("p","Lies die Vokabeln zweimal laut. Dann geht es zu den Übungen.","soft"),btn("Zu den Übungen",()=>{
-  const vocab=shuffle(words(p.lesson)).map(([la,de])=>({label:"Vokabel",q:la,right:de,wrong:shuffle(allWords.filter(w=>w[1]!==de).map(w=>w[1])).slice(0,2)}));
-  const ex=L[p.lesson][3].map(([q,right,...wrong])=>({label:"Übung",q,right,wrong}));
-  const items=[...vocab,...ex];
-  ask(items,score=>{
-   words(p.lesson).forEach(([la])=>{if(!S.cards[la])S.cards[la]={box:0,due:plus(1)}});
-   S.lesson=Math.max(S.lesson,p.lesson+1);
-   finish("lesson",`Lektion ${p.lesson+1}: ${score} von ${items.length} richtig.`);
-  });
- },"main")));
+ intro(p.lesson,()=>{const items=lessonItems(p.lesson);ask(items,score=>finish("lesson",`Lektion ${p.lesson+1}: ${score} von ${items.length} richtig.`,30+5*score,()=>{
+  words(p.lesson).forEach(([la])=>{if(!S.cards[la])S.cards[la]={box:0,due:plus(1)}});
+  S.lesson=Math.max(S.lesson,p.lesson+1);
+ }))});
+}
+function practice(msg,score,change,next){
+ const t=iso(new Date());if(S.practice.date!==t)S.practice={date:t,xp:0};
+ const gain=Math.min(2*score,50-S.practice.xp);
+ reward(msg,gain,()=>{S.practice.xp+=gain;if(change)change()},next);
+}
+function practiceLesson(n){intro(n,()=>{const items=lessonItems(n);ask(items,score=>practice(`Übung: ${score} von ${items.length} richtig.`,score,null,latin))})}
+const quizItem=i=>({label:Q[i].c,q:Q[i].q,right:Q[i].a[0],wrong:Q[i].a.slice(1),explain:Q[i].e});
+function record(ids,res){ids.forEach((i,k)=>{const ok=res[k],c=S.cat[Q[i].c]||(S.cat[Q[i].c]=[0,0]);c[1]++;if(ok)c[0]++;S.seen[i]={ok,due:plus(ok?21:2)}})}
+function practiceCat(cat){
+ const ids=shuffle(Q.map((_,i)=>i).filter(i=>Q[i].c===cat));
+ ask(ids.map(quizItem),(score,res)=>practice(`${cat}: ${score} von ${ids.length} richtig.`,score,()=>record(ids,res),knowledge));
+}
+function quiz(p){
+ ask(p.quiz.map(quizItem),(score,res)=>finish("quiz",`Wissensquiz: ${score} von ${p.quiz.length} richtig.`,10*score,()=>{record(p.quiz,res);if(score===p.quiz.length)S.perfect++}));
 }
 // Karteikasten: richtig = größerer Abstand, falsch = morgen wieder
 function review(p,queue=[...p.review],known=0){
- if(!queue.length)return finish("review",`${known} von ${p.review.length} Vokabeln gewusst.`);
+ if(!queue.length)return finish("review",`${known} von ${p.review.length} Vokabeln gewusst.`,3*known);
  const la=queue[0],w=allWords.find(x=>x[0]===la);
  if(!w)return review(p,queue.slice(1),known);
- const c=card(el("div",`Noch ${queue.length} Karten`,"soft"),el("div",la,"big"));
- const show=btn("Antwort zeigen",()=>{
-  show.remove();const row=el("div",null,"row");
-  const rate=ok=>{const k=S.cards[la];k.box=ok?Math.min(k.box+1,5):0;k.due=plus([1,2,4,8,16,32][k.box]);p.review=p.review.slice();save();review(p,queue.slice(1),known+(ok?1:0))};
-  row.append(btn("Nicht gewusst",()=>rate(false),"wrong"),btn("Gewusst",()=>rate(true),"right"));
-  c.append(el("div",w[1],"big"),row);
- },"main");
- // bereits heute bewertete Karten überspringen (nach Abbruch)
  if(S.cards[la].due>p.date)return review(p,queue.slice(1),known+(S.cards[la].box>0?1:0));
+ chrome(-1);
+ const c=card(el("div",`Noch ${queue.length} Karten`,"eyebrow"),el("div",la,"big"));
+ const show=btn("Antwort zeigen",()=>{
+  show.remove();
+  const rate=ok=>{const k=S.cards[la];k.box=ok?Math.min(k.box+1,5):0;k.due=plus([1,2,4,8,16,32][k.box]);save();review(p,queue.slice(1),known+(ok?1:0))};
+  c.append(el("div",w[1],"big"),box("row",btn("Nicht gewusst",()=>rate(false),"wrong"),btn("Gewusst",()=>rate(true),"right")));
+ },"main");
  c.append(show);view(c);
-}
-function quiz(p){
- const items=p.quiz.map(i=>({label:Q[i].c,q:Q[i].q,right:Q[i].a[0],wrong:Q[i].a.slice(1),explain:Q[i].e,after:ok=>{S.seen[i]={ok,due:plus(ok?21:2)};save()}}));
- ask(items,score=>finish("quiz",`Wissensquiz: ${score} von ${items.length} richtig.`));
 }
 function transfer(){
  const out=el("textarea");out.value=JSON.stringify(S);out.readOnly=true;out.onfocus=()=>out.select();
  const inp=el("textarea");inp.placeholder="Code vom anderen Gerät hier einfügen";
  const msg=el("p","","soft");
  view(card(el("h2","Fortschritt übertragen"),el("p","Jedes Gerät speichert für sich. Kopiere den Code vom einen Gerät und füge ihn auf dem anderen ein."),el("strong","Code dieses Geräts"),out,el("strong","Code einlesen (ersetzt den Stand hier)"),inp,btn("Übernehmen",()=>{
-  try{const x=JSON.parse(inp.value.trim());if(!valid(x))throw 0;S=x;save();home()}catch(e){msg.textContent="Der Code ist ungültig oder unvollständig."}
+  try{const x=JSON.parse(inp.value.trim());if(!valid(x))throw 0;S=upgrade(x);save();home()}catch(e){msg.textContent="Der Code ist ungültig oder unvollständig."}
  },"main"),msg));
 }
-document.getElementById("home").onclick=home;
-// Neuer Tag, während der Tab offen war
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.today&&S.today.date!==iso(new Date()))home()});
 home();
 </script>
