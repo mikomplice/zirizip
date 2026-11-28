@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zirizip – täglich schlauer</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#1f2430;--soft:#667085;--line:#e4ded2;--acc:#8a2f3c;--accink:#fff;--ok:#1d7a4a;--okbg:#e3f4ea;--no:#b42318;--nobg:#fdeae8}
+@media (prefers-color-scheme:dark){:root{--bg:#15171c;--card:#1f232b;--ink:#eceef2;--soft:#9aa3b2;--line:#333945;--acc:#e08a96;--accink:#1a1012;--ok:#6fd3a0;--okbg:#17352a;--no:#ff9a90;--nobg:#3d1f1d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font:700 1.6rem Georgia,serif;margin:8px 0;color:var(--acc)}
+h2{font:700 1.3rem Georgia,serif;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.soft{color:var(--soft);font-size:.9rem}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;min-height:48px}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600;width:100%;margin-top:12px}
+button.opt{display:block;width:100%;text-align:left;margin-top:8px}
+button:disabled{cursor:default}
+button.opt:disabled{opacity:1}
+button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+button.wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.step{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;margin-top:10px;padding:16px}
+.step.done{border-color:var(--ok)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.big{font:700 2rem Georgia,serif;text-align:center;margin:24px 0}
+.row{display:flex;gap:10px}.row button{flex:1}
+textarea{width:100%;min-height:90px;font:14px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Zirizip</h1><button id="home">Heute</button></header>
+<div id="app"><noscript>Bitte JavaScript aktivieren.</noscript></div>
+</main>
+<script>
+"use strict";
+// ---------- LATEIN: [Titel, Erklärung, Vokabeln "latein=deutsch|...", Übungen [Frage, richtig, falsch, falsch]] ----------
+const L=[
+["Salve! Erste Wörter","Latein wird weitgehend so gelesen, wie man es schreibt. In der klassischen Aussprache klingt c immer wie k und v wie ein englisches w. Artikel (der, die, ein) gibt es nicht: amicus heißt „der Freund“ oder „ein Freund“.","amicus=Freund|amica=Freundin|servus=Sklave|villa=Landhaus|est=er/sie/es ist|et=und",[["Amicus est.","Er ist ein Freund.","Er ist ein Sklave.","Sie ist eine Freundin."],["Wie sagt man „Freundin und Sklave“?","amica et servus","amicus et villa","amica est servus"],["Villa est.","Es ist ein Landhaus.","Er ist ein Freund.","Und ein Landhaus."]]],
+["Männlich und weiblich","Wörter auf -a sind meist weiblich (a-Deklination), Wörter auf -us meist männlich (o-Deklination). Der Nominativ ist der Wer-Fall: Er bezeichnet das Subjekt.","puella=Mädchen|puer=Junge|dominus=Herr|domina=Herrin|ibi=dort|quis?=wer?",[["Quis ibi est?","Wer ist dort?","Wo ist der Herr?","Was ist das?"],["Welches Wort ist weiblich?","domina","dominus","servus"],["Puella ibi est.","Das Mädchen ist dort.","Der Junge ist dort.","Die Herrin ist hier."]]],
+["Mehrzahl","Im Nominativ Plural wird aus -a ein -ae (amica → amicae) und aus -us ein -i (amicus → amici). „Sind“ heißt sunt.","filius=Sohn|filia=Tochter|hortus=Garten|silva=Wald|sunt=sie sind|non=nicht",[["Plural von filia?","filiae","filii","filias"],["Servi non sunt in horto.","Die Sklaven sind nicht im Garten.","Der Sklave ist im Garten.","Die Sklaven sind im Wald."],["Die Söhne sind dort.","Filii ibi sunt.","Filius ibi est.","Filiae ibi sunt."]]],
+["Verben im Singular","Die Endung verrät die Person, ein Pronomen ist unnötig: amo (ich liebe), amas (du liebst), amat (er/sie liebt). Wörterbuchform ist der Infinitiv auf -re.","amare=lieben|laborare=arbeiten|clamare=schreien|vocare=rufen|cantare=singen|sed=aber",[["laboras","du arbeitest","ich arbeite","er arbeitet"],["ich singe","canto","cantas","cantat"],["Puella non clamat, sed cantat.","Das Mädchen schreit nicht, sondern singt.","Das Mädchen singt nicht, sondern schreit.","Die Mädchen schreien und singen."]]],
+["Verben im Plural","Die Pluralendungen sind -mus (wir), -tis (ihr) und -nt (sie): amamus, amatis, amant.","ambulare=spazieren gehen|spectare=betrachten|rogare=fragen, bitten|hic=hier|nunc=jetzt|cur?=warum?",[["ambulamus","wir gehen spazieren","ihr geht spazieren","sie gehen spazieren"],["ihr fragt","rogatis","rogamus","rogant"],["Cur hic laboratis?","Warum arbeitet ihr hier?","Wo arbeiten wir jetzt?","Warum arbeiten sie dort?"]]],
+["Die e-Konjugation","Verben auf -ere mit langem e behalten das e: video, vides, videt, videmus, videtis, vident.","videre=sehen|habere=haben|sedere=sitzen|ridere=lachen|tacere=schweigen|timere=fürchten",[["rident","sie lachen","er lacht","wir lachen"],["du siehst","vides","videt","video"],["Cur tacetis?","Warum schweigt ihr?","Warum lacht ihr?","Warum sitzt du?"]]],
+["esse – sein","Das wichtigste Verb ist unregelmäßig: sum, es, est, sumus, estis, sunt.","ego=ich|tu=du|laetus=fröhlich|iratus=zornig|ubi?=wo?|etiam=auch",[["Ubi estis?","Wo seid ihr?","Wo bist du?","Wo sind sie?"],["Ich bin fröhlich. (männlich)","Laetus sum.","Laetus es.","Laeti sumus."],["Etiam tu iratus es.","Auch du bist zornig.","Auch ich bin fröhlich.","Du bist nicht zornig."]]],
+["Akkusativ Singular","Das direkte Objekt (wen oder was?) steht im Akkusativ: a-Deklination -am, o-Deklination -um. Servus dominum vocat: Der Sklave ruft den Herrn.","aqua=Wasser|rosa=Rose|equus=Pferd|salutare=grüßen|portare=tragen|exspectare=warten auf, erwarten",[["Puella equum spectat.","Das Mädchen betrachtet das Pferd.","Das Pferd betrachtet das Mädchen.","Die Mädchen betrachten die Pferde."],["Servus aqu__ portat.","-am","-a","-um"],["Dominam salutamus.","Wir grüßen die Herrin.","Die Herrin grüßt uns.","Wir erwarten den Herrn."]]],
+["Akkusativ Plural","Im Plural lauten die Endungen -as (a-Deklination) und -os (o-Deklination).","epistula=Brief|liber=Buch|gladius=Schwert|parare=vorbereiten|dare=geben|multi=viele",[["Rosas video.","Ich sehe Rosen.","Du siehst eine Rose.","Die Rosen sind dort."],["Akkusativ Plural von equus?","equos","equi","equum"],["Multi servi epistulas portant.","Viele Sklaven tragen Briefe.","Ein Sklave trägt viele Briefe.","Viele Briefe sind dort."]]],
+["Das Neutrum","Sächliche Wörter enden im Singular auf -um. Nominativ und Akkusativ sind immer gleich, im Plural enden beide auf -a.","templum=Tempel|donum=Geschenk|verbum=Wort|forum=Marktplatz|bellum=Krieg|oppidum=Stadt",[["Plural von donum?","dona","doni","donos"],["Templa spectamus.","Wir betrachten die Tempel.","Der Tempel wird betrachtet.","Ihr betrachtet den Tempel."],["Oppidum magnum est. Was ist oppidum hier?","Nominativ (Subjekt)","Akkusativ (Objekt)","Genitiv"]]],
+["Adjektive","Adjektive passen sich in Fall, Zahl und Geschlecht an: servus bonus, puella bona, donum bonum.","bonus=gut|malus=schlecht|magnus=groß|parvus=klein|novus=neu|pulcher=schön",[["Villa magn__ est.","-a","-us","-um"],["Donum novum habeo.","Ich habe ein neues Geschenk.","Du hast ein gutes Geschenk.","Ich habe neue Geschenke."],["die kleinen Mädchen","puellae parvae","puellae parvi","puella parva"]]],
+["Genitiv (wessen?)","Der Genitiv zeigt Zugehörigkeit. Singular: -ae bzw. -i. Plural: -arum bzw. -orum.","populus=Volk|deus=Gott|dea=Göttin|nauta=Seemann (männlich!)|causa=Grund|via=Weg, Straße",[["templum deae","der Tempel der Göttin","die Göttin im Tempel","der Tempel des Gottes"],["die Wörter des Volkes","verba populi","verba populo","populus verborum"],["equi dominorum","die Pferde der Herren","das Pferd des Herrn","die Herren der Pferde"]]],
+["Dativ (wem?)","Der Dativ bezeichnet, wem etwas gegeben oder gesagt wird. Singular: -ae bzw. -o. Plural: -is.","narrare=erzählen|monstrare=zeigen|donare=schenken|avus=Großvater|avia=Großmutter|gratus=dankbar, willkommen",[["Avus puero fabulam narrat. (fabula = Geschichte) Wer hört zu?","der Junge","der Großvater","das Mädchen"],["Ich zeige der Großmutter den Weg.","Aviae viam monstro.","Aviam viae monstro.","Avia viam monstrat."],["Amicis dona damus.","Wir geben den Freunden Geschenke.","Die Freunde geben uns Geschenke.","Wir geben dem Freund ein Geschenk."]]],
+["Ablativ und Präpositionen","Der Ablativ antwortet oft auf wo, womit oder woher. Singular: -a bzw. -o, Plural: -is. Viele Präpositionen verlangen ihn.","in (+Abl.)=in, auf (wo?)|cum=mit|e, ex=aus|de=von … herab, über|a, ab=von … weg|sine=ohne",[["cum amicis","mit den Freunden","ohne den Freund","von den Freunden weg"],["Puer ex horto venit.","Der Junge kommt aus dem Garten.","Der Junge geht in den Garten.","Der Junge ist im Garten."],["ohne Wasser","sine aqua","sine aquam","cum aqua"]]],
+["Konsonantische Konjugation","Bei diesen Verben wechselt der Bindevokal: duco, ducis, ducit, ducimus, ducitis, ducunt.","ducere=führen|dicere=sagen|mittere=schicken|currere=laufen|vivere=leben|legere=lesen",[["currunt","sie laufen","er läuft","wir laufen"],["du liest","legis","legit","lego"],["Epistulam mittimus.","Wir schicken einen Brief.","Wir lesen einen Brief.","Sie schicken Briefe."]]],
+["Die i-Konjugation","Verben auf -ire: audio, audis, audit, audimus, auditis, audiunt.","audire=hören|venire=kommen|dormire=schlafen|scire=wissen|invenire=finden|aperire=öffnen",[["dormiunt","sie schlafen","ihr schlaft","er schläft"],["wir kommen","venimus","venitis","veniunt"],["Verba audio, sed puellam non invenio.","Ich höre Worte, finde aber das Mädchen nicht.","Ich finde das Mädchen, höre aber nichts.","Du hörst das Mädchen, findest es aber nicht."]]],
+["Die 3. Deklination","Hier erkennt man den Stamm erst am Genitiv: rex, regis. Der Akkusativ Singular endet auf -em (regem), der Nominativ Plural auf -es (reges).","rex=König|pater=Vater|mater=Mutter|frater=Bruder|soror=Schwester|homo=Mensch",[["Filius patrem vocat.","Der Sohn ruft den Vater.","Der Vater ruft den Sohn.","Der Sohn des Vaters ruft."],["Genitiv von rex?","regis","rexis","regi"],["fratres et sorores","Brüder und Schwestern","Vater und Mutter","des Bruders und der Schwester"]]],
+["Imperfekt","Das Imperfekt beschreibt Andauerndes oder Wiederholtes in der Vergangenheit. Kennzeichen ist -ba-: amabam, amabas, amabat. Von esse: eram, eras, erat.","semper=immer|saepe=oft|olim=einst|tum=damals, dann|diu=lange|iam=schon",[["laborabamus","wir arbeiteten","wir arbeiten","ihr arbeitetet"],["Olim rex hic erat.","Einst war hier ein König.","Hier ist oft ein König.","Der König war schon dort."],["sie lachten","ridebant","rident","ridebat"]]],
+["Perfekt","Das Perfekt erzählt Abgeschlossenes. Endungen: -i, -isti, -it, -imus, -istis, -erunt. Beispiele: amavi (ich habe geliebt), vidi (ich habe gesehen).","heri=gestern|subito=plötzlich|deinde=darauf|tandem=endlich|numquam=niemals|hodie=heute",[["Heri amicum vidi.","Gestern habe ich einen Freund gesehen.","Heute sehe ich einen Freund.","Gestern hat mich ein Freund gesehen."],["sie haben gerufen","vocaverunt","vocabant","vocavit"],["Tandem venisti!","Endlich bist du gekommen!","Plötzlich ist er gekommen!","Du kommst niemals!"]]],
+["Berühmte Sprüche","Du hast die ersten Grundlagen geschafft. carpe ist ein Imperativ (Befehlsform). veni, vidi, vici sind drei Perfektformen, die Caesar zugeschrieben werden.","dies=Tag|tempus=Zeit|vita=Leben|mors=Tod|pax=Friede|lux=Licht",[["Carpe diem.","Nutze (pflücke) den Tag.","Der Tag ist kurz.","Ich liebe den Tag."],["Veni, vidi, vici.","Ich kam, sah und siegte.","Er kam, sah und ging.","Komm, sieh und siege!"],["Tempus fugit.","Die Zeit flieht.","Das Leben ist lang.","Der Friede kommt."]]]
+];
+// ---------- WISSEN: je Zeile Frage|richtig|falsch|falsch|falsch|Erklärung ----------
+const W={
+"Geschichte":`In welchem Jahr fiel die Berliner Mauer?|1989|1987|1990|1991|Die Grenze wurde am 9. November 1989 geöffnet; die Wiedervereinigung folgte 1990.
+Wer war der erste Bundeskanzler der Bundesrepublik?|Konrad Adenauer|Willy Brandt|Ludwig Erhard|Theodor Heuss|Adenauer regierte von 1949 bis 1963. Heuss war der erste Bundespräsident.
+Wann begann die Französische Revolution?|1789|1776|1815|1848|Der Sturm auf die Bastille am 14. Juli 1789 ist ihr Symbol.
+Welche Stadt wurde 79 n. Chr. durch den Vesuv verschüttet?|Pompeji|Karthago|Troja|Sparta|Die Asche konservierte die Stadt außergewöhnlich gut.
+Wer begann 1517 mit 95 Thesen die Reformation?|Martin Luther|Johannes Calvin|Jan Hus|Erasmus von Rotterdam|Die Thesen richteten sich vor allem gegen den Ablasshandel.
+Welcher Friede beendete 1648 den Dreißigjährigen Krieg?|Westfälischer Friede|Augsburger Religionsfriede|Wiener Kongress|Versailler Vertrag|Verhandelt wurde in Münster und Osnabrück.`,
+"Geografie":`Was ist die Hauptstadt von Australien?|Canberra|Sydney|Melbourne|Perth|Canberra entstand als Kompromiss zwischen Sydney und Melbourne.
+Welcher ist der größte Ozean?|Pazifik|Atlantik|Indischer Ozean|Arktischer Ozean|Der Pazifik ist größer als alle Landflächen zusammen.
+Welcher Fluss fließt durch Wien, Budapest und Belgrad?|Donau|Rhein|Elbe|Theiß|Die Donau berührt zehn Staaten.
+Was ist der höchste Berg Deutschlands?|Zugspitze|Watzmann|Feldberg|Brocken|Sie ist 2962 Meter hoch.
+Auf welchem Kontinent liegt die Atacama-Wüste?|Südamerika|Afrika|Asien|Australien|Sie liegt vor allem in Chile und gilt als eine der trockensten Wüsten.
+Welches Land hat die größte Fläche?|Russland|Kanada|China|USA|Russland erstreckt sich über elf Zeitzonen.`,
+"Politik":`Wie heißt die Verfassung der Bundesrepublik Deutschland?|Grundgesetz|Reichsverfassung|Bürgerliches Gesetzbuch|Staatsvertrag|Es wurde am 23. Mai 1949 verkündet.
+Wer wählt in Deutschland den Bundeskanzler?|der Bundestag|das Volk direkt|der Bundesrat|die Bundesversammlung|Der Bundespräsident schlägt vor, der Bundestag wählt.
+Wer wählt den Bundespräsidenten?|die Bundesversammlung|der Bundestag allein|das Volk direkt|der Bundesrat|Sie besteht aus den Bundestagsabgeordneten und ebenso vielen Ländervertretern.
+Wie viele Bundesländer hat Deutschland?|16|14|15|18|Davon sind Berlin, Hamburg und Bremen Stadtstaaten.
+Wo hat die Europäische Zentralbank ihren Sitz?|Frankfurt am Main|Brüssel|Straßburg|Luxemburg|Die EZB steuert die Geldpolitik im Euroraum.
+Wie viele ständige Mitglieder hat der UN-Sicherheitsrat?|5|7|10|15|China, Frankreich, Russland, Großbritannien und die USA haben ein Vetorecht.`,
+"Biologie":`Welches Organell gilt als Kraftwerk der Zelle?|Mitochondrium|Ribosom|Zellkern|Golgi-Apparat|Dort entsteht der Großteil des Energieträgers ATP.
+Welches Gas nehmen Pflanzen bei der Fotosynthese auf?|Kohlenstoffdioxid|Sauerstoff|Stickstoff|Wasserstoff|Mit Licht und Wasser entstehen Zucker und Sauerstoff.
+Welches Tier ist ein Säugetier?|Delfin|Hai|Pinguin|Krokodil|Delfine atmen Luft und säugen ihre Jungen.
+Wie viele Chromosomen hat eine typische menschliche Körperzelle?|46|23|44|48|Es sind 23 Paare.
+Was ist das größte Organ des Menschen?|die Haut|die Leber|die Lunge|das Gehirn|Die Haut schützt und reguliert die Temperatur.
+Welche Blutzellen transportieren Sauerstoff?|rote Blutkörperchen|weiße Blutkörperchen|Blutplättchen|Lymphozyten|Sie enthalten den Farbstoff Hämoglobin.`,
+"Physik & Chemie":`Was ist das chemische Zeichen für Gold?|Au|Ag|Go|Gd|Von lateinisch aurum.
+Was ist die SI-Einheit der Kraft?|Newton|Joule|Watt|Pascal|1 N = 1 kg·m/s².
+Welches Gas hat den größten Anteil an der Luft?|Stickstoff|Sauerstoff|Argon|Kohlenstoffdioxid|Rund 78 % sind Stickstoff, etwa 21 % Sauerstoff.
+Wie schnell ist Licht im Vakuum ungefähr?|300 000 km/s|30 000 km/s|3 000 km/s|340 m/s|340 m/s ist ungefähr die Schallgeschwindigkeit in Luft.
+Welchen pH-Wert hat eine neutrale Lösung bei 25 °C?|7|0|1|14|Darunter ist sie sauer, darüber basisch.
+Welches Teilchen ist negativ geladen?|Elektron|Proton|Neutron|Photon|Protonen sind positiv, Neutronen neutral.`,
+"Weltall":`Welcher Planet ist der Sonne am nächsten?|Merkur|Venus|Mars|Erde|Am heißesten ist dennoch die Venus mit ihrer dichten Atmosphäre.
+Welcher ist der größte Planet im Sonnensystem?|Jupiter|Saturn|Neptun|Uranus|Er hat mehr Masse als alle anderen Planeten zusammen.
+Wer betrat 1969 als erster Mensch den Mond?|Neil Armstrong|Buzz Aldrin|Juri Gagarin|John Glenn|Gagarin war 1961 der erste Mensch im All.
+Wie lange braucht Sonnenlicht etwa bis zur Erde?|gut 8 Minuten|1 Sekunde|1 Stunde|1 Tag|Die Entfernung beträgt rund 150 Millionen Kilometer.
+Wie heißt unsere Galaxie?|Milchstraße|Andromeda|Orion|Magellansche Wolke|Andromeda ist eine große Nachbargalaxie.
+Wodurch entstehen vor allem die Jahreszeiten?|Neigung der Erdachse|Abstand zur Sonne|Mondphasen|Sonnenflecken|Die Neigung ändert Einfallswinkel und Tageslänge.`,
+"Kunst":`Wer malte die „Mona Lisa“?|Leonardo da Vinci|Michelangelo|Raffael|Botticelli|Das Porträt hängt im Louvre in Paris.
+Wer malte die Decke der Sixtinischen Kapelle?|Michelangelo|Leonardo da Vinci|Tizian|Caravaggio|Die Fresken entstanden von 1508 bis 1512.
+Welcher Maler schuf „Die Sternennacht“?|Vincent van Gogh|Claude Monet|Paul Cézanne|Edvard Munch|Er malte das Bild 1889.
+Welche Kunstrichtung ist nach einem Bild von Monet benannt?|Impressionismus|Expressionismus|Kubismus|Surrealismus|Das Bild heißt „Impression, Sonnenaufgang“.
+Welcher Baustil ist für Spitzbögen typisch?|Gotik|Romanik|Barock|Klassizismus|Die Romanik nutzt dagegen Rundbögen.
+Wer gründete mit Georges Braque den Kubismus?|Pablo Picasso|Salvador Dalí|Henri Matisse|Paul Klee|Gegenstände werden in geometrische Formen zerlegt.`,
+"Literatur":`Wer schrieb „Faust“?|Johann Wolfgang von Goethe|Friedrich Schiller|Heinrich Heine|Gotthold Ephraim Lessing|Der erste Teil erschien 1808.
+Von wem stammt „Die Verwandlung“?|Franz Kafka|Thomas Mann|Hermann Hesse|Stefan Zweig|Gregor Samsa erwacht als Ungeziefer.
+Wer schrieb „Romeo und Julia“?|William Shakespeare|Charles Dickens|Molière|Oscar Wilde|Die Tragödie spielt in Verona.
+Wem wird die „Odyssee“ zugeschrieben?|Homer|Vergil|Ovid|Sophokles|Vergil schrieb die lateinische „Aeneis“.
+Wer schrieb den Roman „1984“?|George Orwell|Aldous Huxley|Ray Bradbury|H. G. Wells|Von ihm stammt die Figur „Big Brother“.
+Von wem ist das Drama „Wilhelm Tell“?|Friedrich Schiller|Goethe|Georg Büchner|Bertolt Brecht|Uraufgeführt 1804 in Weimar.`,
+"Musik":`Wer komponierte „Die Zauberflöte“?|Mozart|Beethoven|Haydn|Wagner|Die Oper wurde 1791 uraufgeführt.
+In welcher Sinfonie Beethovens erklingt die „Ode an die Freude“?|in der Neunten|in der Dritten|in der Fünften|in der Sechsten|Der Text stammt von Schiller.
+Wie viele Linien hat das übliche Notensystem?|5|4|6|7|Der Notenschlüssel legt die Tonhöhen fest.
+Wer komponierte „Die vier Jahreszeiten“ (Violinkonzerte)?|Antonio Vivaldi|Johann Sebastian Bach|Georg Friedrich Händel|Joseph Haydn|Haydn schrieb ein Oratorium namens „Die Jahreszeiten“.
+Was bedeutet „forte“?|laut|leise|schnell|langsam|Leise heißt „piano“.
+Wie viele Saiten hat eine Violine üblicherweise?|4|5|6|3|Gestimmt auf g, d, a und e.`,
+"Philosophie & Religion":`Wer war der Lehrer Platons?|Sokrates|Aristoteles|Epikur|Thales|Sokrates hinterließ selbst keine Schriften.
+Von wem stammt „Ich denke, also bin ich“?|Descartes|Kant|Nietzsche|Locke|Lateinisch: cogito, ergo sum.
+Wie heißt Kants berühmtes Moralprinzip?|kategorischer Imperativ|goldener Schnitt|Utilitarismus|Dialektik|Handle nach Regeln, die allgemeines Gesetz sein könnten.
+Wie heißt der Fastenmonat im Islam?|Ramadan|Muharram|Schawwal|Hadsch|Gefastet wird von der Morgendämmerung bis Sonnenuntergang.
+Wie heißt der wöchentliche Ruhetag im Judentum?|Schabbat|Pessach|Chanukka|Jom Kippur|Er dauert von Freitagabend bis Samstagabend.
+Auf wessen Lehre geht der Buddhismus zurück?|Siddhartha Gautama|Konfuzius|Laozi|Mahavira|Er wird als Buddha, „der Erwachte“, bezeichnet.`,
+"Technik":`Wer entwickelte um 1450 in Europa den Buchdruck mit beweglichen Lettern?|Johannes Gutenberg|Leonardo da Vinci|Albrecht Dürer|James Watt|Er wirkte in Mainz.
+Wer baute 1941 mit der Z3 einen frühen programmierbaren Computer?|Konrad Zuse|Alan Turing|Werner von Siemens|John von Neumann|Die Z3 arbeitete mit Relais.
+Wie viele Bit hat ein Byte?|8|4|10|16|Damit lassen sich 256 Werte darstellen.
+Wofür steht HTML?|HyperText Markup Language|High Tech Modern Language|Home Tool Markup Language|Hyperlink Text Mode Language|Auch diese Website ist damit gebaut.
+Wer meldete 1886 den Motorwagen mit Verbrennungsmotor zum Patent an?|Carl Benz|Rudolf Diesel|Henry Ford|Nikolaus Otto|Sein Dreirad gilt als erstes modernes Automobil.
+Wer entdeckte 1895 die Röntgenstrahlen?|Wilhelm Conrad Röntgen|Marie Curie|Max Planck|Heinrich Hertz|Er erhielt 1901 den ersten Physik-Nobelpreis.`,
+"Wirtschaft & Sprache":`Wie nennt man einen anhaltenden Anstieg des Preisniveaus?|Inflation|Deflation|Rezession|Subvention|Die Kaufkraft des Geldes sinkt dabei.
+Was misst das Bruttoinlandsprodukt?|Wert der im Inland erzeugten Waren und Dienstleistungen|Staatsschulden|Summe aller Löhne|Wert aller Exporte|Betrachtet wird ein Zeitraum, meist ein Jahr.
+Was ist eine Aktie?|ein Anteil an einem Unternehmen|ein Kredit an den Staat|eine Versicherung|ein Sparbuch|Aktionäre sind Miteigentümer.
+Was bedeutet das Wort „ambivalent“?|zwiespältig|eindeutig|ehrgeizig|gleichgültig|Lateinisch ambo heißt „beide“.
+Welche dieser Sprachen stammt vom Lateinischen ab?|Rumänisch|Polnisch|Griechisch|Ungarisch|Weitere sind Italienisch, Spanisch, Französisch und Portugiesisch.
+Was ist ein Oxymoron?|Verbindung widersprüchlicher Begriffe|eine Übertreibung|eine Wiederholung|ein Vergleich mit „wie“|Beispiel: „beredtes Schweigen“.`
+};
+const Q=[];
+const cats=Object.keys(W).map(c=>W[c].split("\n").map(r=>{const p=r.split("|");return{c,q:p[0],a:p.slice(1,5),e:p[5]}}));
+for(let i=0;i<6;i++)cats.forEach(c=>Q.push(c[i])); // gemischte Reihenfolge
+
+// ---------- Speicher ----------
+const KEY="zirizip-v1",fresh=()=>({lesson:0,cards:{},seen:{},days:[],today:null});
+const valid=x=>x&&Number.isInteger(x.lesson)&&x.lesson>=0&&x.lesson<=L.length&&x.cards&&x.seen&&Array.isArray(x.days);
+let S=fresh();
+try{const x=JSON.parse(localStorage.getItem(KEY));if(valid(x))S=x}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=i=>L[i][2].split("|").map(w=>w.split("="));
+const allWords=L.flatMap((_,i)=>words(i));
+function plan(){
+ if(S.today&&S.today.date===iso(new Date()))return S.today;
+ const t=iso(new Date());
+ const review=shuffle(Object.keys(S.cards).filter(k=>S.cards[k].due<=t)).sort((a,b)=>S.cards[a].due.localeCompare(S.cards[b].due)).slice(0,12);
+ // bis zu 2 fällige Wiederholungen, dann neue Fragen, dann die ältesten
+ const ids=Q.map((_,i)=>i);
+ const due=ids.filter(i=>S.seen[i]&&!S.seen[i].ok&&S.seen[i].due<=t).slice(0,2);
+ const unseen=ids.filter(i=>!S.seen[i]);
+ const old=ids.filter(i=>S.seen[i]&&!due.includes(i)).sort((a,b)=>S.seen[a].due.localeCompare(S.seen[b].due));
+ const quiz=[...due,...unseen,...old].slice(0,8);
+ S.today={date:t,lesson:S.lesson<L.length?S.lesson:null,review,quiz,done:{}};
+ save();return S.today;
+}
+// ---------- Anzeige ----------
+const app=document.getElementById("app");
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function btn(text,fn,cls){const b=el("button",text,cls);b.type="button";b.onclick=fn;return b}
+function view(...n){app.replaceChildren(...n);window.scrollTo(0,0)}
+function card(...n){const c=el("div",null,"card");c.append(...n);return c}
+function streak(){let n=0,i=S.days.includes(iso(new Date()))?0:-1;while(S.days.includes(plus(i))){n++;i--}return n}
+function steps(p){
+ const s=[];
+ if(p.review.length)s.push(["review","Vokabeln wiederholen",p.review.length+" Karten · ca. 4 Min.",review]);
+ if(p.lesson!==null)s.push(["lesson","Latein: Lektion "+(p.lesson+1),L[p.lesson][0]+" · ca. 8 Min.",lesson]);
+ s.push(["quiz","Wissen querbeet",p.quiz.length+" Fragen · ca. 6 Min.",quiz]);
+ return s;
+}
+function home(){
+ const p=plan(),s=steps(p),n=s.filter(x=>p.done[x[0]]!==undefined).length;
+ const date=new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
+ const bar=el("div",null,"bar"),fill=el("i");fill.style.width=100*n/s.length+"%";bar.append(fill);
+ const head=card(el("div",date,"soft"),el("h2",n===s.length?"Optime! Für heute geschafft.":"Deine Aufgaben für heute"),bar,el("div",`${n} von ${s.length} erledigt · Serie: ${streak()} ${streak()===1?"Tag":"Tage"}`,"soft"));
+ const list=s.map(([id,title,sub,fn])=>{const done=p.done[id]!==undefined,left=el("span");left.append(el("strong",title),el("div",done?p.done[id]:sub,"soft"));const b=btn(null,()=>fn(p),"step"+(done?" done":""));b.append(left,el("span",done?"✓":"›"));b.disabled=done;return b});
+ const info=el("p",`Latein: ${Math.min(S.lesson,L.length)} von ${L.length} Lektionen · ${Object.keys(S.seen).length} von ${Q.length} Wissensfragen gesehen`,"soft");
+ view(head,...list,info,btn("Fortschritt übertragen",transfer));
+}
+function finish(id,msg){
+ const p=S.today;p.done[id]=msg;
+ if(steps(p).every(x=>p.done[x[0]]!==undefined)&&!S.days.includes(p.date))S.days.push(p.date);
+ save();view(card(el("h2","Bene! Geschafft."),el("p",msg),btn("Weiter",home,"main")));
+}
+// Multiple-Choice-Folge: items = {label,q,right,wrong[],explain,after(ok)}
+function ask(items,end,i=0,score=0){
+ if(i>=items.length)return end(score);
+ const it=items[i],c=card(el("div",`${it.label} · ${i+1}/${items.length}`,"soft"),el("h2",it.q));
+ let answered=false;
+ const opts=shuffle([it.right,...it.wrong]).map(o=>btn(o,()=>{
+  if(answered)return;answered=true;const ok=o===it.right;
+  opts.forEach(b=>{b.disabled=true;if(b.textContent===it.right)b.classList.add("right")});
+  if(!ok)opts.find(b=>b.textContent===o).classList.add("wrong");
+  if(it.after)it.after(ok);
+  c.append(el("p",(ok?"Richtig! ":"Nicht ganz. Richtig ist: "+it.right+". ")+(it.explain||"")),btn("Weiter",()=>ask(items,end,i+1,score+(ok?1:0)),"main"));
+ },"opt"));
+ c.append(...opts);view(c);
+}
+function lesson(p){
+ const [title,text]=L[p.lesson],table=el("table");
+ words(p.lesson).forEach(([la,de])=>{const r=el("tr"),a=el("td");a.append(el("strong",la));r.append(a,el("td",de));table.append(r)});
+ view(card(el("div","Lektion "+(p.lesson+1),"soft"),el("h2",title),el("p",text),table,el("p","Lies die Vokabeln zweimal laut. Dann geht es zu den Übungen.","soft"),btn("Zu den Übungen",()=>{
+  const vocab=shuffle(words(p.lesson)).map(([la,de])=>({label:"Vokabel",q:la,right:de,wrong:shuffle(allWords.filter(w=>w[1]!==de).map(w=>w[1])).slice(0,2)}));
+  const ex=L[p.lesson][3].map(([q,right,...wrong])=>({label:"Übung",q,right,wrong}));
+  const items=[...vocab,...ex];
+  ask(items,score=>{
+   words(p.lesson).forEach(([la])=>{if(!S.cards[la])S.cards[la]={box:0,due:plus(1)}});
+   S.lesson=Math.max(S.lesson,p.lesson+1);
+   finish("lesson",`Lektion ${p.lesson+1}: ${score} von ${items.length} richtig.`);
+  });
+ },"main")));
+}
+// Karteikasten: richtig = größerer Abstand, falsch = morgen wieder
+function review(p,queue=[...p.review],known=0){
+ if(!queue.length)return finish("review",`${known} von ${p.review.length} Vokabeln gewusst.`);
+ const la=queue[0],w=allWords.find(x=>x[0]===la);
+ if(!w)return review(p,queue.slice(1),known);
+ const c=card(el("div",`Noch ${queue.length} Karten`,"soft"),el("div",la,"big"));
+ const show=btn("Antwort zeigen",()=>{
+  show.remove();const row=el("div",null,"row");
+  const rate=ok=>{const k=S.cards[la];k.box=ok?Math.min(k.box+1,5):0;k.due=plus([1,2,4,8,16,32][k.box]);p.review=p.review.slice();save();review(p,queue.slice(1),known+(ok?1:0))};
+  row.append(btn("Nicht gewusst",()=>rate(false),"wrong"),btn("Gewusst",()=>rate(true),"right"));
+  c.append(el("div",w[1],"big"),row);
+ },"main");
+ // bereits heute bewertete Karten überspringen (nach Abbruch)
+ if(S.cards[la].due>p.date)return review(p,queue.slice(1),known+(S.cards[la].box>0?1:0));
+ c.append(show);view(c);
+}
+function quiz(p){
+ const items=p.quiz.map(i=>({label:Q[i].c,q:Q[i].q,right:Q[i].a[0],wrong:Q[i].a.slice(1),explain:Q[i].e,after:ok=>{S.seen[i]={ok,due:plus(ok?21:2)};save()}}));
+ ask(items,score=>finish("quiz",`Wissensquiz: ${score} von ${items.length} richtig.`));
+}
+function transfer(){
+ const out=el("textarea");out.value=JSON.stringify(S);out.readOnly=true;out.onfocus=()=>out.select();
+ const inp=el("textarea");inp.placeholder="Code vom anderen Gerät hier einfügen";
+ const msg=el("p","","soft");
+ view(card(el("h2","Fortschritt übertragen"),el("p","Jedes Gerät speichert für sich. Kopiere den Code vom einen Gerät und füge ihn auf dem anderen ein."),el("strong","Code dieses Geräts"),out,el("strong","Code einlesen (ersetzt den Stand hier)"),inp,btn("Übernehmen",()=>{
+  try{const x=JSON.parse(inp.value.trim());if(!valid(x))throw 0;S=x;save();home()}catch(e){msg.textContent="Der Code ist ungültig oder unvollständig."}
+ },"main"),msg));
+}
+document.getElementById("home").onclick=home;
+// Neuer Tag, während der Tab offen war
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.today&&S.today.date!==iso(new Date()))home()});
+home();
+</script>
+</body>
+</html>
